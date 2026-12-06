@@ -1,0 +1,131 @@
+:root,
+[data-bs-theme="light"] {
+  --sb-red: #b42019;
+  --sb-red-dark: #9a1b16;
+  --sb-pink: #f6d6dd;
+  --sb-cream: #fbf5e6;
+  --sb-butter: #fbf0c4;
+  --sb-sky: #8ccbe0;
+  --sb-sky-soft: rgba(140, 203, 224, 0.4);
+  --sb-gold: #f2c14e;
+  --sb-ink: #3a2626;
+  --sb-card: #fffdf8;
+
+  --sb-space-sm: 0.5rem;
+  --sb-space-md: 1rem;
+  --sb-space-lg: 2rem;
+  --sb-radius: 1rem;
+  --sb-radius-pill: 999px;
+  --sb-stripe: 44px;
+
+  --bs-primary-base: var(--sb-red);
+  --bs-primary-fg: var(--sb-red);
+  --bs-primary-fg-emphasis: var(--sb-red-dark);
+  --bs-primary-bg: var(--sb-red);
+  --bs-primary-bg-subtle: var(--sb-pink);
+  --bs-primary-bg-muted: #fdeef1;
+  --bs-primary-border: #e59aa2;
+  --bs-primary-focus-ring: #e2716a;
+  --bs-primary-contrast: #ffffff;
+
+  --bs-bg-body: var(--sb-cream);
+  --bs-bg-1: var(--sb-card);
+  --bs-fg-body: var(--sb-ink);
+}
+
+[data-bs-theme="dark"] {
+  --sb-red: #ff8a80;
+  --sb-red-dark: #ffb3ab;
+  --sb-pink: #4a2229;
+  --sb-cream: #231416;
+  --sb-butter: #3a2a1a;
+  --sb-sky: #2f5d6b;
+  --sb-sky-soft: rgba(47, 93, 107, 0.5);
+  --sb-gold: #f2c14e;
+  --sb-ink: #fbeee6;
+  --sb-card: #2e1a1d;
+
+  --bs-primary-base: var(--sb-red);
+  --bs-primary-fg: var(--sb-red);
+  --bs-primary-fg-emphasis: var(--sb-red-dark);
+  --bs-primary-bg: var(--sb-red);
+  --bs-primary-bg-subtle: var(--sb-pink);
+  --bs-primary-bg-muted: #3a1d22;
+  --bs-primary-border: #8f4a50;
+  --bs-primary-focus-ring: #ff8a80;
+  --bs-primary-contrast: #231416;
+
+  --bs-bg-body: var(--sb-cream);
+  --bs-bg-1: var(--sb-card);
+  --bs-fg-body: var(--sb-ink);
+}
+
+body {
+  background-color: var(--sb-cream);
+  color: var(--sb-ink);
+  font-family: "Nunito", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  color: var(--sb-red);
+}
+
+h1,
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+a {
+  color: var(--sb-red);
+}
+
+.lead-text {
+  font-size: 1.2rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--sb-red);
+  outline-offset: 3px;
+}
+
+.btn-solid,
+.btn-outline {
+  border-radius: var(--sb-radius-pill);
+}
+
+.btn-solid.theme-primary {
+  color: var(--bs-primary-contrast);
+}
+
+.btn-outline.theme-primary:hover {
+  background-color: var(--sb-red);
+  border-color: var(--sb-red);
+  color: var(--bs-primary-contrast);
+}
+
+.tag-category {
+  color: var(--sb-red);
+  background-color: var(--sb-butter);
+  border: 1.5px solid var(--sb-red);
+  font-weight: 700;
+}
+
+.save-btn.is-saved {
+  background-color: var(--sb-red);
+  color: var(--bs-primary-contrast);
+}
+
+.filter-btn.is-active {
+  background-color: var(--sb-red);
+  color: var(--bs-primary-contrast);
+}
+
