@@ -11,12 +11,10 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
-</head>
 <body>
      <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
-
     <header>
-        <nav class="navbar md:navbar-expand site-nav" aria-label="Main navigation">
+            <nav class="navbar md:navbar-expand site-nav" aria-label="Main navigation">
             <div class="container">
                 <a class="navbar-brand" href="index.html"><img class="nav-logo" src="images/logo-stacked.png" alt="Sweet Bakehouse home"></a>
 
@@ -51,9 +49,61 @@
         </nav>
     </header>
 
-    <main class="container py-5" id="main-content">
-        <h1>Sweet Bakehouse</h1>
-        <p>Baking workshops coming soon.</p>
+    <main id="main-content">
+        <section class="hero py-5" aria-label="Welcome">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-12 lg:col-6">
+                        <div class="hero-panel text-center">
+                            <p class="status-pill studio-status">Checking opening hours...</p>
+                            <h1 class="hero-title">
+                                <img class="hero-logo" src="images/logo-stacked.png" alt="Sweet Bakehouse">
+                            </h1>
+                            <p class="tagline">Life is sweeter when you bake it yourself</p>
+                            <a class="btn-solid theme-primary" href="#workshops">Browse workshops</a>
+                        </div>
+                    </div>
+
+                    <div class="col-12 lg:col-6">
+                        <div class="featured-panel">
+                            <div class="featured-card text-center">
+                                <h2 class="featured-title">This Week's Pick</h2>
+                                <img class="featured-photo" src="images/swiss-roll.jpg" alt="Sliced sponge cake roll with a white cream filling">
+                                <h3 class="featured-name">Cream Swiss Roll</h3>
+                                <p>Bake a soft sponge and roll it without a single crack.</p>
+                                <a class="btn-solid theme-primary" href="detail.html">See details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="checker" aria-hidden="true"></div>
+
+        <section class="container py-5" id="workshops" aria-labelledby="workshopsTitle">
+            <h2 class="text-center" id="workshopsTitle">Our Workshops</h2>
+            <p class="text-center mb-4">
+                Eight hands-on classes, from first-time cheesecakes to chewy bagels.
+                Save the ones you like and register on the contact page.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center mb-3" role="group" aria-label="Filter workshops by category">
+                <button type="button" class="btn-outline theme-primary filter-btn is-active" data-category="All" aria-pressed="true">All</button>
+                <button type="button" class="btn-outline theme-primary filter-btn" data-category="Cakes" aria-pressed="false">Cakes</button>
+                <button type="button" class="btn-outline theme-primary filter-btn" data-category="Bread" aria-pressed="false">Bread</button>
+                <button type="button" class="btn-outline theme-primary filter-btn" data-category="Treats" aria-pressed="false">Treats</button>
+            </div>
+
+            <p class="text-center" id="count" role="status" aria-live="polite"></p>
+
+            <!-- Cards are added here by js/main.js from the array in js/data.js -->
+            <div class="row g-4" id="workshopList"></div>
+
+            <noscript>
+                <p class="text-center">Please turn on JavaScript to see our workshops.</p>
+            </noscript>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -101,5 +151,7 @@
         </div>
     </footer>
 
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
