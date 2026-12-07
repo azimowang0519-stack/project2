@@ -84,6 +84,12 @@ ADD THE REAL SOURCE FOR EACH PHOTO (own photo, or website and photographer):
 - `star.svg`: simple decoration shape made for this project
 - Fonts: Fredoka and Nunito from Google Fonts
 
+## Design Screenshots
+
+- Desktop homepage: [View screenshot](design/figma1.png)
+- Mobile homepage: [View screenshot](design/figma2.png)
+- Style guide: [View screenshot](design/figma3.png)
+
 ## AI tools statement
 
 EDIT THIS SO IT IS TRUE FOR YOUR GROUP. Example:
