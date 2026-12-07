@@ -1,0 +1,1 @@
+Put the Figma PNG exports here (desktop-1440.png, mobile-390.png, style-guide.png).
