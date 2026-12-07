@@ -8,9 +8,9 @@ Sweet Bakehouse is a fictional baking studio at the University of Toronto Missis
 
 ## Links
 
-- Live site: https://YOUR-USERNAME.github.io/YOUR-REPO/
-- Repository: https://github.com/YOUR-USERNAME/YOUR-REPO
-- Figma (view access): PASTE-FIGMA-LINK-HERE
+- Live site: https://azimowang0519-stack.github.io/project2/
+- Repository: https://github.com/azimowang0519-stack/project2
+- Figma: 
 
 ## Pages
 
@@ -31,8 +31,8 @@ All three pages share the same navbar (drawer menu on phones, active link marked
    Each card also has a Details button. The Cream Swiss Roll opens `detail.html`; the other workshops open `contact.html?workshop=id`, and the topic list selects that workshop.
 3. **Live character counter.** The message box on the contact page shows `x / 300 characters` as you type.
 4. **Open now / Closed status.** Uses `new Date()`, `getDay()` and `getHours()` to compare the current time with the studio hours and shows "Open now · until 5 PM" or "Closed now" in the hero and on the contact page. It runs as soon as the page loads and refreshes every minute (studio hours: Tuesday to Sunday, 9 AM to 5 PM; Monday closed).
-5. **Category filter (extra).** Buttons for All, Cakes, Bread and Treats filter the array and redraw the cards. A live status line shows "Showing x of 8 workshops".
-6. **Form validation (extra).** The form uses `novalidate` and our own messages under each field. The first field with a problem gets focus. A valid form shows a thank-you message with `textContent` and clears itself.
+5. **Category filter .** Buttons for All, Cakes, Bread and Treats filter the array and redraw the cards. A live status line shows "Showing x of 8 workshops".
+6. **Form validation .** The form uses `novalidate` and our own messages under each field. The first field with a problem gets focus. A valid form shows a thank-you message with `textContent` and clears itself.
 
 All features use `addEventListener` (no inline `onclick`) and work with Tab, Enter and Space.
 
