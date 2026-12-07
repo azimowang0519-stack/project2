@@ -18,7 +18,7 @@ Sweet Bakehouse is a made-up baking studio at UTM. Visitors can browse eight bak
 | --- | --- |
 | `index.html` | Striped hero with the logo and opening status, a "This Week's Pick" panel, category filter and eight workshop cards |
 | `detail.html` | Featured workshop (Cream Swiss Roll): photo, short overview, what you learn, what you take home, FAQ accordion, sidebar with info grid and class details, "What to bring" dialog |
-| `contact.html` Registration form with our eight workshops in the topic list, studio hours, opening status and baking tips |
+| `contact.html` | Registration form with our eight workshops in the topic list, studio hours, opening status and baking tips |
 
 All three pages share the same navbar and footer. On phones the nav links move into a drawer menu, and the current page is underlined.
 
@@ -27,7 +27,7 @@ All three pages share the same navbar and footer. On phones the nav links move i
 ### JavaScript (`js/main.js`)
 
 1. **Dark mode.** The "Dark mode" button switches `data-bs-theme` on `<html>` between light and dark. The button text changes to "Light mode" and `aria-pressed` updates too.
-2. **Saved counter.** Every card has a Save button. Click it and the button turns red and says "Saved ♥", and the badge in the navbar goes up by one. Click again to unsave it.
+2. **Saved counter.** Every card has a Save button. Click it and the button turns red and says "Saved", and the badge in the navbar goes up by one. Click again to unsave it.
 3. **Open now / Closed now.** We use `new Date()`, `getDay()` and `getHours()` to check the time against our studio hours (Tuesday to Sunday, 9 AM to 5 PM). The status shows up in the hero and on the contact page, and it refreshes every minute.
 4. **Category filter.** The All, Cakes, Bread and Treats buttons filter the workshop array and redraw the cards. A line underneath says "Showing x of 8 workshops".
 5. **Live character counter.** The message box on the contact page counts as you type (`x / 300 characters`).

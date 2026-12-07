@@ -1,6 +1,11 @@
+// Sweet Bakehouse
+// Shared JavaScript for index.html, detail.html and contact.html.
+
+/* ---------- 1. Dark mode ---------- */
 
 const themeBtn = document.querySelector("#themeBtn");
 
+// Switch between light and dark mode.
 function toggleTheme() {
   const html = document.documentElement;
 
@@ -19,17 +24,21 @@ if (themeBtn) {
   themeBtn.addEventListener("click", toggleTheme);
 }
 
+/* ---------- 2. Opening status ---------- */
 
+// Index 0 is Sunday, like getDay(). Monday is closed.
+// Tuesday to Sunday: 9 AM to 5 PM.
 const studioHours = [
-  { open: 9, close: 17 }, 
-  null,                   
-  { open: 9, close: 17 }, 
-  { open: 9, close: 17 }, 
-  { open: 9, close: 17 }, 
-  { open: 9, close: 17 }, 
-  { open: 9, close: 17 }  
+  { open: 9, close: 17 }, // Sunday
+  null,                   // Monday
+  { open: 9, close: 17 }, // Tuesday
+  { open: 9, close: 17 }, // Wednesday
+  { open: 9, close: 17 }, // Thursday
+  { open: 9, close: 17 }, // Friday
+  { open: 9, close: 17 }  // Saturday
 ];
 
+// Convert a 24-hour number into an AM or PM label.
 function formatHour(hour) {
   if (hour === 0) {
     return "12 AM";
@@ -42,6 +51,7 @@ function formatHour(hour) {
   return `${hour} AM`;
 }
 
+// Check opening hours using the visitor's device time.
 function getStudioStatus() {
   const now = new Date();
   const today = studioHours[now.getDay()];
@@ -54,6 +64,7 @@ function getStudioStatus() {
   return "Closed now";
 }
 
+// Display the opening status wherever it appears.
 function showStudioStatus() {
   const statusElements = document.querySelectorAll(".studio-status");
 
@@ -62,9 +73,12 @@ function showStudioStatus() {
   }
 }
 
+// Show the status as soon as the page loads,
+// then refresh it once every minute.
 showStudioStatus();
 setInterval(showStudioStatus, 60000);
 
+/* ---------- 3. Workshop cards ---------- */
 
 const workshopList = document.querySelector("#workshopList");
 const savedCount = document.querySelector("#savedCount");
@@ -72,6 +86,7 @@ const savedCount = document.querySelector("#savedCount");
 const savedIds = [];
 let activeCategory = "All";
 
+// Create one workshop card with its link and saved state.
 function cardHTML(workshop) {
   const isSaved = savedIds.includes(workshop.id);
 
@@ -79,6 +94,8 @@ function cardHTML(workshop) {
   let savedClass = "";
   let savedText = "Save";
 
+  // Workshop 2 is the featured Cream Swiss Roll workshop with its own page.
+  // The other workshops open the contact form with that workshop selected.
   if (workshop.id === 2) {
     link = "detail.html";
   }
@@ -135,6 +152,7 @@ function cardHTML(workshop) {
   `;
 }
 
+// Display workshop cards and update the result count.
 function renderWorkshops(list) {
   const count = document.querySelector("#count");
 
@@ -151,16 +169,21 @@ function renderWorkshops(list) {
   }
 }
 
+// Check whether a workshop belongs to the selected category.
 function matchesCategory(workshop) {
   return activeCategory === "All" ||
     workshop.category === activeCategory;
 }
 
+// Filter the workshop data and display the matching cards.
 function updateWorkshops() {
   const shownWorkshops = workshops.filter(matchesCategory);
   renderWorkshops(shownWorkshops);
 }
 
+/* ---------- 4. Save buttons ---------- */
+
+// Toggle a workshop's saved state and update the counter.
 function toggleSave(event) {
   const button = event.target.closest(".save-btn");
 
@@ -188,6 +211,9 @@ function toggleSave(event) {
   }
 }
 
+/* ---------- 5. Category filters ---------- */
+
+// Change the selected category and update the filter buttons.
 function changeCategory(event) {
   const selectedButton = event.currentTarget;
   activeCategory = selectedButton.dataset.category;
@@ -204,6 +230,7 @@ function changeCategory(event) {
   updateWorkshops();
 }
 
+// Run the card features only on the homepage.
 if (workshopList) {
   updateWorkshops();
   workshopList.addEventListener("click", toggleSave);
@@ -215,9 +242,11 @@ if (workshopList) {
   }
 }
 
+/* ---------- 6. Contact topic list ---------- */
 
 const form = document.querySelector("#contactForm");
 
+// Fill the topic list with our 8 workshops and select the one from the URL.
 function fillTopicSelect() {
   const topicSelect = document.querySelector("#topic");
 
@@ -233,7 +262,7 @@ function fillTopicSelect() {
     topicSelect.appendChild(option);
   }
 
-
+  // A Details link can open this page as contact.html?workshop=3
   const parameters = new URLSearchParams(window.location.search);
   const selectedWorkshop = parameters.get("workshop");
 
@@ -246,7 +275,9 @@ function fillTopicSelect() {
   }
 }
 
+/* ---------- 7. Message character counter ---------- */
 
+// Display the number of characters entered in the message.
 function updateCharCount() {
   const message = document.querySelector("#message");
   const charCount = document.querySelector("#charCount");
@@ -255,7 +286,9 @@ function updateCharCount() {
     `${message.value.length} / ${message.maxLength} characters`;
 }
 
+/* ---------- 8. Form validation ---------- */
 
+// Show an error message and mark the field as invalid.
 function showError(input, message) {
   input.classList.add("is-invalid");
   input.setAttribute("aria-invalid", "true");
@@ -264,7 +297,7 @@ function showError(input, message) {
   feedback.textContent = message;
 }
 
-
+// Clear a field's previous error message.
 function clearError(input) {
   input.classList.remove("is-invalid");
   input.removeAttribute("aria-invalid");
@@ -273,6 +306,7 @@ function clearError(input) {
   feedback.textContent = "";
 }
 
+// Check a required field and return whether it is valid.
 function checkField(input) {
   clearError(input);
 
@@ -308,7 +342,7 @@ function checkField(input) {
   return true;
 }
 
-
+// Validate the demo form and display an honest confirmation.
 function submitForm(event) {
   event.preventDefault();
 
@@ -340,6 +374,7 @@ function submitForm(event) {
   updateCharCount();
 }
 
+// Re-check an invalid field when the visitor edits it.
 function recheckField(event) {
   const field = event.target;
 
@@ -350,6 +385,7 @@ function recheckField(event) {
   document.querySelector("#confirmBox").classList.add("d-none");
 }
 
+// Run the form features only on the contact page.
 if (form) {
   fillTopicSelect();
   updateCharCount();

@@ -1,5 +1,12 @@
+/* =========================================================
+   Sweet Bakehouse - custom styles
+   Loaded after bootstrap.min.css so our rules win.
+   ========================================================= */
+
+/* ---------- 1. Design tokens (match the Figma style guide) ---------- */
 :root,
 [data-bs-theme="light"] {
+  /* Our colours */
   --sb-red: #b42019;
   --sb-red-dark: #9a1b16;
   --sb-pink: #f6d6dd;
@@ -11,6 +18,7 @@
   --sb-ink: #3a2626;
   --sb-card: #fffdf8;
 
+  /* Our spacing and radius */
   --sb-space-sm: 0.5rem;
   --sb-space-md: 1rem;
   --sb-space-lg: 2rem;
@@ -18,7 +26,7 @@
   --sb-radius-pill: 999px;
   --sb-stripe: 44px;
 
- 
+  /* Override the Bootstrap 6 primary theme tokens */
   --bs-primary-base: var(--sb-red);
   --bs-primary-fg: var(--sb-red);
   --bs-primary-fg-emphasis: var(--sb-red-dark);
@@ -29,13 +37,13 @@
   --bs-primary-focus-ring: #e2716a;
   --bs-primary-contrast: #ffffff;
 
-
+  /* Page colours used by Bootstrap */
   --bs-bg-body: var(--sb-cream);
   --bs-bg-1: var(--sb-card);
   --bs-fg-body: var(--sb-ink);
 }
 
-
+/* Dark mode: same token names, darker values */
 [data-bs-theme="dark"] {
   --sb-red: #ff8a80;
   --sb-red-dark: #ffb3ab;
@@ -63,6 +71,7 @@
   --bs-fg-body: var(--sb-ink);
 }
 
+/* ---------- 2. Base ---------- */
 body {
   background-color: var(--sb-cream);
   color: var(--sb-ink);
@@ -90,7 +99,7 @@ a {
   font-size: 1.2rem;
 }
 
-
+/* Visible keyboard focus on every link, button and field */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -101,23 +110,26 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+/* Rounded "pill" buttons like the Figma components */
 .btn-solid,
 .btn-outline {
   border-radius: var(--sb-radius-pill);
 }
 
-
+/* Keep white text on solid buttons, also when the button is a link */
 .btn-solid.theme-primary {
   color: var(--bs-primary-contrast);
 }
 
-
+/* Outline buttons fill with red and turn the text white on hover,
+   for both <button> and <a> (links would keep the red link colour otherwise) */
 .btn-outline.theme-primary:hover {
   background-color: var(--sb-red);
   border-color: var(--sb-red);
   color: var(--bs-primary-contrast);
 }
 
+/* Small yellow category tag on cards and the detail page */
 .tag-category {
   color: var(--sb-red);
   background-color: var(--sb-butter);
@@ -125,17 +137,19 @@ summary:focus-visible {
   font-weight: 700;
 }
 
-
+/* Saved state for the Save buttons (set by main.js) */
 .save-btn.is-saved {
   background-color: var(--sb-red);
   color: var(--bs-primary-contrast);
 }
 
+/* Active category filter button (set by main.js) */
 .filter-btn.is-active {
   background-color: var(--sb-red);
   color: var(--bs-primary-contrast);
 }
 
+/* ---------- 3. Navbar ---------- */
 .site-nav {
   background-color: var(--sb-card);
   border-bottom: 3px solid var(--sb-red);
@@ -152,6 +166,7 @@ summary:focus-visible {
   }
 }
 
+/* In dark mode, give the red logo a thin cream edge so it stays readable */
 [data-bs-theme="dark"] .nav-logo,
 [data-bs-theme="dark"] .hero-logo {
   filter: drop-shadow(0 0 1px #fbeee6) drop-shadow(0 0 1px #fbeee6);
@@ -164,6 +179,7 @@ summary:focus-visible {
   text-underline-offset: 6px;
 }
 
+/* ---------- 4. Hero with candy stripes ---------- */
 .hero {
   background: repeating-linear-gradient(
     90deg,
@@ -178,12 +194,14 @@ summary:focus-visible {
   margin: 0;
 }
 
+/* The bubble lettering logo is an image inside the h1 */
 .hero-logo {
   width: 100%;
   max-width: 460px;
   height: auto;
 }
 
+/* Stack the hero items with even space between them */
 .hero-panel {
   display: flex;
   flex-direction: column;
@@ -220,6 +238,7 @@ summary:focus-visible {
   font-weight: 700;
 }
 
+/* Checkerboard divider, like the Figma moodboard (decoration only) */
 .checker {
   height: 16px;
   background-color: var(--sb-cream);
@@ -227,6 +246,7 @@ summary:focus-visible {
   background-size: 16px 16px;
 }
 
+/* ---------- 5. Featured workshop (gingham panel) ---------- */
 .featured-panel {
   height: 100%;
   background-color: var(--sb-cream);
@@ -246,6 +266,7 @@ summary:focus-visible {
   padding: var(--sb-space-lg) var(--sb-space-md);
 }
 
+/* Gold stars in two corners (decoration only) */
 .featured-card::before,
 .featured-card::after {
   content: "";
@@ -278,6 +299,7 @@ summary:focus-visible {
   margin-bottom: var(--sb-space-sm);
 }
 
+/* Round photo in the This Week's Pick panel */
 .featured-photo {
   width: 180px;
   height: 180px;
@@ -288,6 +310,7 @@ summary:focus-visible {
   display: block;
 }
 
+/* ---------- 6. Workshop cards ---------- */
 .workshop-card {
   background-color: var(--sb-card);
   border: 2px solid var(--sb-pink);
@@ -304,6 +327,7 @@ summary:focus-visible {
   font-size: 1.25rem;
 }
 
+/* Custom Flexbox layout #1: tag on the left, price and time on the right */
 .card-meta {
   display: flex;
   flex-wrap: wrap;
@@ -321,6 +345,7 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
+/* Button row at the bottom of each card (also our own Flexbox) */
 .card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -328,6 +353,7 @@ summary:focus-visible {
   margin-top: auto;
 }
 
+/* ---------- 7. Detail page ---------- */
 .detail-figure img {
   aspect-ratio: 3 / 2;
   object-fit: cover;
@@ -341,6 +367,7 @@ summary:focus-visible {
   padding: var(--sb-space-md);
 }
 
+/* "What You Will Learn" as small rounded chips (our own Flexbox) */
 .learn-list {
   display: flex;
   flex-wrap: wrap;
@@ -358,7 +385,7 @@ summary:focus-visible {
   font-weight: 700;
 }
 
-
+/* Yellow note card for "What You Take Home" */
 .take-home {
   position: relative;
   background-color: var(--sb-butter);
@@ -387,6 +414,7 @@ summary:focus-visible {
   margin-bottom: var(--sb-space-sm);
 }
 
+/* Custom CSS Grid layout: the 2 x 2 info block in the sidebar */
 .spec-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -410,6 +438,7 @@ summary:focus-visible {
   color: var(--sb-red);
 }
 
+/* ---------- 8. Contact page ---------- */
 .form-box {
   background-color: var(--sb-card);
   border: 2px solid var(--sb-pink);
@@ -437,13 +466,14 @@ summary:focus-visible {
   margin-bottom: var(--sb-space-sm);
 }
 
-
+/* ---------- 9. Footer ---------- */
 .site-footer {
   background-color: var(--sb-pink);
   border-top: 3px solid var(--sb-red);
   margin-top: 3rem;
 }
 
+/* Custom Flexbox layout #2: three footer columns that wrap on phones */
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -463,7 +493,7 @@ summary:focus-visible {
   width: auto;
 }
 
-
+/* Email and Instagram icons in a row */
 .footer-icons {
   display: flex;
   gap: var(--sb-space-sm);
@@ -514,7 +544,7 @@ summary:focus-visible {
   filter: drop-shadow(0 0 1px #fbeee6) drop-shadow(0 0 1px #fbeee6);
 }
 
-
+/* Keep the logo, buttons and menu icon on one line on small phones */
 .site-nav .container {
   flex-wrap: wrap;
   gap: 12px;
@@ -524,6 +554,7 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
+/* Keep long sidebar text inside its grid cell. */
 .spec-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -533,11 +564,13 @@ summary:focus-visible {
   padding: var(--sb-space-md) var(--sb-space-sm);
 }
 
+/* Smaller numbers so words like "Beginner" fit in one line */
 .spec-value {
   font-size: 1.2rem;
   white-space: nowrap;
 }
 
+/* Keep navigation controls readable on small screens. */
 @media (max-width: 767px) {
   .site-nav .navbar-brand {
     width: 100%;

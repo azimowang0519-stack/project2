@@ -1,3 +1,8 @@
+// Workshop data for Sweet Bakehouse.
+// main.js reads this array and draws one card for each workshop.
+// Required fields: id, title, category, description, image.
+// Our own extra fields: alt (image description), price (per person, in CAD) and duration.
+
 const workshops = [
   {
     id: 1,
