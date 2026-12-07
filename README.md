@@ -4,77 +4,70 @@ CCT360H5 Web Development and Design II, Project 2
 **Group:** Ziqi Lin and Zimo Wang
 **Theme:** Option B, Workshops / Events Directory
 
-Sweet Bakehouse is a fictional baking studio at the University of Toronto Mississauga. Visitors can browse eight baking workshops, save their favourites, read about the featured workshop and register on the contact page. The theme grew out of Ziqi's Lab 6 baking club site and was rebuilt with Bootstrap 6 and JavaScript. The visual style (candy stripes, cherry red, cream and butter yellow) comes from our Figma moodboard.
+Sweet Bakehouse is a made-up baking studio at UTM. Visitors can browse eight baking workshops, save their favourites, read about the featured workshop and register on the contact page.
+Sweet Bakehouse is a fictional baking studio at the University of Toronto Mississauga. Visitors can browse eight baking workshops, save their favourites, read about the featured workshop and register on the contact page.
 
 ## Links
 
 - Live site: https://azimowang0519-stack.github.io/project2/
 - Repository: https://github.com/azimowang0519-stack/project2
-- Figma: 
+- Figma: https://www.figma.com/design/M7xpRGgd452TNDJ0QcHilZ/Project2?node-id=5-58&sublayer-id=I5-58%3B4-35&t=8vuBi5e56jiK0LmK-1
 
 ## Pages
 
 | File | What it shows |
 | --- | --- |
-| `index.html` | Hub page: striped hero with the logo and opening status, a "This Week's Pick" panel with a round photo, category filter and eight workshop cards drawn by JavaScript |
+| `index.html` | Striped hero with the logo and opening status, a "This Week's Pick" panel, category filter and eight workshop cards |
 | `detail.html` | Featured workshop (Cream Swiss Roll): photo, short overview, what you learn, what you take home, FAQ accordion, sidebar with info grid and class details, "What to bring" dialog |
-| `contact.html` | Registration form (the topic list is our 8 workshops), validation, live character counter, opening status, studio hours and baking tips |
+| `contact.html` Registration form with our eight workshops in the topic list, studio hours, opening status and baking tips |
 
-All three pages share the same navbar (drawer menu on phones, active link marked) and the same footer.
+All three pages share the same navbar and footer. On phones the nav links move into a drawer menu, and the current page is underlined.
 
 ## Features
 
 ### JavaScript (`js/main.js`)
 
-1. **Dark mode toggle (required).** The "Dark mode" button switches `data-bs-theme` on `<html>` between `light` and `dark`. The button text changes to "Light mode" and `aria-pressed` updates.
-2. **Saved items counter (required).** Every card has a Save button. Clicking it toggles the saved state (text changes to "Saved ♥", the button fills with red) and updates the Saved badge in the navbar. Clicking again removes it.
-   Each card also has a Details button. The Cream Swiss Roll opens `detail.html`; the other workshops open `contact.html?workshop=id`, and the topic list selects that workshop.
-3. **Live character counter.** The message box on the contact page shows `x / 300 characters` as you type.
-4. **Open now / Closed status.** Uses `new Date()`, `getDay()` and `getHours()` to compare the current time with the studio hours and shows "Open now · until 5 PM" or "Closed now" in the hero and on the contact page. It runs as soon as the page loads and refreshes every minute (studio hours: Tuesday to Sunday, 9 AM to 5 PM; Monday closed).
-5. **Category filter .** Buttons for All, Cakes, Bread and Treats filter the array and redraw the cards. A live status line shows "Showing x of 8 workshops".
-6. **Form validation .** The form uses `novalidate` and our own messages under each field. The first field with a problem gets focus. A valid form shows a thank-you message with `textContent` and clears itself.
+1. **Dark mode.** The "Dark mode" button switches `data-bs-theme` on `<html>` between light and dark. The button text changes to "Light mode" and `aria-pressed` updates too.
+2. **Saved counter.** Every card has a Save button. Click it and the button turns red and says "Saved ♥", and the badge in the navbar goes up by one. Click again to unsave it.
+3. **Open now / Closed now.** We use `new Date()`, `getDay()` and `getHours()` to check the time against our studio hours (Tuesday to Sunday, 9 AM to 5 PM). The status shows up in the hero and on the contact page, and it refreshes every minute.
+4. **Category filter.** The All, Cakes, Bread and Treats buttons filter the workshop array and redraw the cards. A line underneath says "Showing x of 8 workshops".
+5. **Live character counter.** The message box on the contact page counts as you type (`x / 300 characters`).
+6. **Form validation.** The form uses `novalidate` with our own error messages under each field. The first field with a problem gets focus. When everything's filled in properly, a thank-you message appears and the form clears.
 
-All features use `addEventListener` (no inline `onclick`) and work with Tab, Enter and Space.
+Each card also has a Details button. The Cream Swiss Roll card opens `detail.html`, and the other cards open `contact.html?workshop=id` with that workshop already picked in the topic list.
+
+All the events are set up with `addEventListener` (no inline `onclick`), and everything works with the keyboard (Tab, Enter and Space).
 
 ### Dynamic content (`js/data.js`)
 
-`data.js` holds an array of eight workshop objects. Each one has `id`, `title`, `category`, `description` and `image`, plus our own fields `alt`, `price` (per person) and `duration`. `main.js` uses `map()` and `join("")` to turn the array into cards inside `#workshopList`, and also fills the workshop topic list on the contact page. No cards are written in the HTML.
+`data.js` holds an array of eight workshop objects, each with `id`, `title`, `category`, `description` and `image`. We also added `alt`, `price` and `duration`. `main.js` uses `map()` and `join("")` to turn the array into the cards in `#workshopList`, so none of the cards are written in the HTML.
 
 ### Bootstrap 6
 
 - Grid: `row`, `col-12`, `md:col-6`, `md:col-8`, `md:col-4`, `lg:col-3`, `lg:col-4`, `lg:col-6`, `lg:col-8`
 - Components: navbar with drawer, hero, cards, dialog, accordion, form fields, badges
-- Utilities: spacing (`py-5`, `mb-3`, `gap-2`), flex (`d-flex`, `flex-wrap`, `justify-content-center`)
-- Tested at about 390px, 768px and 1200px with no sideways scrolling
+- Spacing and flex utilities such as `py-5`, `mb-3`, `gap-2`, `d-flex` and `justify-content-center`
+- We tested the pages at about 390px, 768px and 1200px with no sideways scrolling
 
 ### Custom CSS (`css/style.css`)
 
-- CSS variables for colours, spacing and radius (`--sb-red`, `--sb-space-md`, `--sb-radius`, ...) that match the Figma style guide
-- Bootstrap primary theme tokens overridden (`--bs-primary-base`, `--bs-primary-bg`, `--bs-primary-contrast`, ...) for light and dark mode
-- **Custom CSS Grid:** `.spec-grid`, the 2 x 2 info block in the detail page sidebar
-- **Custom Flexbox:** `.footer-inner` (three footer columns: logo and icons, quick links, contact details) and `.card-meta` (category tag on the left, price and time on the right of each card)
-- Neither custom layout uses Bootstrap layout classes
+- CSS variables for colours, spacing and radius (`--sb-red`, `--sb-space-md`, `--sb-radius`and so on) that match the Figma style guide
+- The Bootstrap primary theme tokens (`--bs-primary-base`, `--bs-primary-bg`, `--bs-primary-contrast`and so on) are overridden for both light and dark mode
+- **Our own CSS Grid:** `.spec-grid`, the 2 x 2 info block in the detail page sidebar
+- **Our own Flexbox:** `.footer-inner` (the three footer columns) and `.card-meta` (category tag on the left, price and time on the right)
 
 ### Accessibility
 
 - Skip link, semantic landmarks (`header`, `nav`, `main`, `section`, `aside`, `footer`), one `h1` per page, headings in order
 - `alt` text on every image, a `label` on every form control, unique ids
-- Visible focus outline on links, buttons and fields
+- A visible focus outline on links, buttons and fields
 - `aria-pressed` on toggle buttons, `role="status"` / `aria-live` on the result count and messages
-- Colour pairs checked for readable contrast in light and dark mode
+- We checked colour contrast in both light and dark mode
 
-## File structure
-
-```
-index.html  detail.html  contact.html  README.md
-css/bootstrap.min.css  css/style.css
-js/bootstrap.bundle.min.js  js/data.js  js/main.js
-images/  design/
-```
 
 ## How to run
 
-Open the folder in VS Code and start `index.html` with Live Server. Keep the DevTools Console open: there should be no errors.
+Open the folder in VS Code and start `index.html` with Live Server. The DevTools Console shouldn't show any errors.
 
 ## Image credits
 
@@ -96,4 +89,7 @@ ADD THE REAL SOURCE FOR EACH PHOTO (own photo, or website and photographer):
 
 EDIT THIS SO IT IS TRUE FOR YOUR GROUP. Example:
 
-We used Claude (Anthropic) to help plan the page structure, draft workshop descriptions and write a first version of the HTML, CSS and JavaScript. We based the JavaScript on the patterns from the Week 11 walkthrough. We then read and tested every line ourselves, checked that all class names are Bootstrap 6 (not Bootstrap 5), changed the content and design to match our Figma file, and can explain how each part works. The Figma design was made by our group.
+- **Planning:** it helped us break down the brief and plan what goes on each page.
+- **Code:** it wrote the first versions of the HTML, CSS and JavaScript, based on the patterns from the Week 11 walkthrough.  We then read and tested every line ourselves, checked that all class names are Bootstrap 6 (not Bootstrap 5), changed the content and design to match our Figma file, and can explain how each part works. 
+- **README:** it explained the structure and writing conventions of a GitHub README, and we wrote the content ourselves.
+
