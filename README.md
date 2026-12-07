@@ -5,7 +5,6 @@ CCT360H5 Web Development and Design II, Project 2
 **Theme:** Option B, Workshops / Events Directory
 
 Sweet Bakehouse is a made-up baking studio at UTM. Visitors can browse eight baking workshops, save their favourites, read about the featured workshop and register on the contact page.
-Sweet Bakehouse is a fictional baking studio at the University of Toronto Mississauga. Visitors can browse eight baking workshops, save their favourites, read about the featured workshop and register on the contact page.
 
 ## Links
 
