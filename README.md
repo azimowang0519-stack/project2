@@ -63,14 +63,11 @@ All the events are set up with `addEventListener` (no inline `onclick`), and eve
 - `aria-pressed` on toggle buttons, `role="status"` / `aria-live` on the result count and messages
 - We checked colour contrast in both light and dark mode
 
-
 ## How to run
 
 Open the folder in VS Code and start `index.html` with Live Server. The DevTools Console shouldn't show any errors.
 
 ## Image credits
-
-ADD THE REAL SOURCE FOR EACH PHOTO (own photo, or website and photographer):
 
 - `cheesecake.jpg`: photo by Ziqi Lin
 - `swiss-roll.jpg`: https://emmaduckworthbakes.com/how-to-make-a-swiss-roll-cake/
@@ -91,8 +88,6 @@ ADD THE REAL SOURCE FOR EACH PHOTO (own photo, or website and photographer):
 - Style guide: [View screenshot](design/figma3.png)
 
 ## AI tools statement
-
-EDIT THIS SO IT IS TRUE FOR YOUR GROUP. Example:
 
 - **Planning:** it helped us break down the brief and plan what goes on each page.
 - **Code:** it wrote the first versions of the HTML, CSS and JavaScript, based on the patterns from the Week 11 walkthrough.  We then read and tested every line ourselves, checked that all class names are Bootstrap 6 (not Bootstrap 5), changed the content and design to match our Figma file, and can explain how each part works. 
