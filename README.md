@@ -1,7 +1,7 @@
 # Sweet Bakehouse
 
-CCT360H5 Web Development and Design II, Project 2
-**Group:** Ziqi Lin and Zimo Wang
+CCT360H5 Web Development and Design II, Project 2  
+**Group:** Ziqi Lin and Zimo Wang  
 **Theme:** Option B, Workshops / Events Directory
 
 Sweet Bakehouse is a made-up baking studio at UTM. Visitors can browse eight baking workshops, save their favourites, read about the featured workshop and register on the contact page.
