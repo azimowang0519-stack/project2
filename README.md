@@ -10,7 +10,7 @@ Sweet Bakehouse is a made-up baking studio at UTM. Visitors can browse eight bak
 
 - Live site: https://azimowang0519-stack.github.io/project2/
 - Repository: https://github.com/azimowang0519-stack/project2
-- Figma: https://www.figma.com/design/M7xpRGgd452TNDJ0QcHilZ/Project2?node-id=5-58&sublayer-id=I5-58%3B4-35&t=8vuBi5e56jiK0LmK-1
+- Figma: https://www.figma.com/design/M7xpRGgd452TNDJ0QcHilZ/Project2
 
 ## Pages
 
