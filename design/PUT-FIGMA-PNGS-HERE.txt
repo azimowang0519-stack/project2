@@ -1,9 +1,9 @@
 ## Links
 - Live site: https://azimowang0519-stack.github.io/project2/
 - GitHub repository: https://github.com/azimowang0519-stack/project2
-- Figma design: https://www.figma.com/design/M7xpRGgd452TNDJ0QcHilZ/Project2?node-id=1-3&t=an1C5gxoCU6Y7kRf-1
+- Figma design: https://www.figma.com/design/M7xpRGgd452TNDJ0QcHilZ/Project2
 
 ## Design Screenshots
-- Desktop homepage: [figma1.png](design/figma1.png)
-- Mobile homepage: [figma2.png](design/figma2.png)
-- Style guide: [figma3.png](design/figma3.png)
+- Desktop homepage: [desktop-1440.png](design/desktop-1440.png)
+- Mobile homepage: [mobile-390.png](design/mobile-390.png)
+- Style guide: [style-guide.png](design/style-guide.png)
