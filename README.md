@@ -81,7 +81,7 @@ Open the folder in VS Code and start `index.html` with Live Server. The DevTools
 - `star.svg`: simple decoration shape made for this project
 - Fonts: Fredoka and Nunito from Google Fonts
 
-## Design Screenshots
+## Design Exports
 
 - Desktop homepage: [View screenshot](design/desktop-1440.png)
 - Mobile homepage: [View screenshot](design/mobile-390.png)
