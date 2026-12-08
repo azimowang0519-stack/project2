@@ -83,9 +83,9 @@ Open the folder in VS Code and start `index.html` with Live Server. The DevTools
 
 ## Design Screenshots
 
-- Desktop homepage: [View screenshot](design/figma1.png)
-- Mobile homepage: [View screenshot](design/figma2.png)
-- Style guide: [View screenshot](design/figma3.png)
+- Desktop homepage: [View screenshot](design/desktop-1440.png)
+- Mobile homepage: [View screenshot](design/mobile-390.png)
+- Style guide: [View screenshot](design/style-guide.png)
 
 ## AI tools statement
 
